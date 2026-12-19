@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Cart | Crispy Bite</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#fff8ed;
+    color:#24140d;
+}
+
+nav{
+    background:#24140d;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+}
+
+.logo{
+    color:#ffc928;
+    font-size:25px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.container{
+    width:900px;
+    max-width:92%;
+    margin:50px auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.item{
+    background:white;
+    padding:20px;
+    margin-bottom:15px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.item img{
+    width:100px;
+    height:80px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.info{
+    flex:1;
+}
+
+.quantity a{
+    background:#24140d;
+    color:white;
+    text-decoration:none;
+    padding:8px 13px;
+    border-radius:8px;
+}
+
+.remove{
+    color:#c00;
+    text-decoration:none;
+}
+
+.total{
+    background:#24140d;
+    color:white;
+    padding:25px;
+    border-radius:18px;
+    display:flex;
+    justify-content:space-between;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.empty{
+    text-align:center;
+    padding:60px;
+}
+
+.order{
+    display:block;
+    text-align:center;
+    background:#ffc928;
+    color:#24140d;
+    text-decoration:none;
+    padding:16px;
+    margin-top:20px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🍗 CRISPY BITE
+</div>
+
+<div>
+
+<a href="/products/">Menu</a>
+<a href="/logout/">Logout</a>
+
+</div>
+
+</nav>
+
+
+<div class="container">
+
+<h1>
+Your Cart 🛒
+</h1>
+
+
+{% for item in items %}
+
+<div class="item">
+
+<img
+src="{{ item.product.image }}"
+alt="{{ item.product.name }}"
+>
+
+<div class="info">
+
+<h3>
+{{ item.product.name }}
+</h3>
+
+<p>
+₹{{ item.product.price }} × {{ item.quantity }}
+</p>
+
+<strong>
+₹{{ item.total_price }}
+</strong>
+
+</div>
+
+
+<div class="quantity">
+
+<a href="/cart/decrease/{{ item.id }}/">
+−
+</a>
+
+<span>
+{{ item.quantity }}
+</span>
+
+<a href="/cart/increase/{{ item.id }}/">
++
+</a>
+
+</div>
+
+
+<a
+class="remove"
+href="/cart/remove/{{ item.id }}/"
+>
+Remove
+</a>
+
+</div>
+
+{% empty %}
+
+<div class="empty">
+
+<h2>
+Your cart is empty 🍗
+</h2>
+
+<p>
+Add something delicious!
+</p>
+
+<a class="order" href="/products/">
+VIEW MENU
+</a>
+
+</div>
+
+{% endfor %}
+
+
+{% if items %}
+
+<div class="total">
+
+<span>Total</span>
+
+<span>
+₹{{ total }}
+</span>
+
+</div>
+
+<a class="order" href="#">
+CHECKOUT 🍗
+</a>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

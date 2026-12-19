@@ -1,0 +1,734 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRISPY BITE | Taste the Crunch</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --brown: #24140d;
+    --brown-light: #382116;
+    --cream: #fff8ed;
+    --gold: #ffc928;
+    --orange: #d97706;
+    --text: #342116;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+/* NAVIGATION */
+
+nav {
+    min-height: 76px;
+    background: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--gold);
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.nav-order {
+    background: var(--gold);
+    color: var(--brown) !important;
+    padding: 11px 19px;
+    border-radius: 25px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 75px 8%;
+    background:
+        linear-gradient(90deg, #24140d 25%, rgba(36,20,13,.75) 60%, rgba(36,20,13,.2)),
+        url("{% static 'images/fried chicken.jpg' %}") center/cover;
+    color: white;
+}
+
+.hero-text {
+    max-width: 590px;
+    animation: fadeUp 1s ease;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,201,40,.15);
+    color: var(--gold);
+    border: 1px solid rgba(255,201,40,.5);
+    padding: 10px 17px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 76px);
+    line-height: 1.04;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #f4e7d7;
+    margin-bottom: 32px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 29px;
+    background: var(--gold);
+    color: var(--brown);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 900;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* COMMON SECTIONS */
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: var(--orange);
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin-top: 12px;
+    color: var(--brown);
+}
+
+.section-heading p {
+    color: #806b5b;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+/* BEST SELLERS */
+
+.best-section {
+    background: var(--cream);
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 27px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(50,30,15,.08);
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(50,30,15,.15);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #806b5b;
+    line-height: 1.6;
+}
+
+.price {
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: bold;
+    margin: 17px 0;
+}
+
+.card .btn {
+    padding: 12px 22px;
+    font-size: 14px;
+}
+
+.menu-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ABOUT */
+
+.about-section {
+    background: #f0e5d5;
+    overflow: hidden;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 15px 15px 0 var(--gold);
+}
+
+.about-text small {
+    color: var(--orange);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.about-text h2 {
+    font-size: 40px;
+    color: var(--brown);
+    margin: 15px 0 22px;
+    line-height: 1.2;
+}
+
+.about-text p {
+    color: #705d4d;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0 30px;
+}
+
+.about-point {
+    background: rgba(255,255,255,.65);
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: var(--brown);
+    color: white;
+}
+
+.contact-section .section-heading h2 {
+    color: white;
+}
+
+.contact-section .section-heading p {
+    color: #d5c2ae;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.contact-card {
+    background: var(--brown-light);
+    border: 1px solid rgba(255,201,40,.2);
+    border-radius: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: .3s;
+}
+
+.contact-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.contact-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.contact-card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    color: #e9d8c5;
+    line-height: 1.8;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a:not(.btn) {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.contact-card .btn {
+    margin-top: 15px;
+    font-size: 12px;
+    padding: 12px 17px;
+}
+
+/* GOOGLE MAP */
+
+.map-container {
+    margin-top: 40px;
+    background: white;
+    padding: 10px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 380px;
+    border: 0;
+    border-radius: 12px;
+    display: block;
+}
+
+/* FOOTER */
+
+footer {
+    background: #180d08;
+    color: #d7c5b3;
+    padding: 40px 8% 20px;
+    text-align: center;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    margin: 22px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #493325;
+    padding-top: 20px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+@media(max-width: 550px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 540px;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .section-heading h2,
+    .about-text h2 {
+        font-size: 31px;
+    }
+
+    .about-image img {
+        height: 270px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .map-container iframe {
+        height: 300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">🍗 CRISPY BITE</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/products/">Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+
+        {% if user.is_authenticated %}
+            <a href="/cart/">🛒 Cart</a>
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/signup/" class="nav-order">Sign Up</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-text">
+        <div class="hero-tag">WELCOME TO CRISPY BITE</div>
+
+        <h1>
+            Crispy.<br>
+            Juicy.<br>
+            <span>Irresistible.</span>
+        </h1>
+
+        <p>
+            Freshly prepared fried chicken, delicious burgers
+            and flavour-packed sides. Every bite brings a
+            little happiness.
+        </p>
+
+        <a class="btn" href="/products/">ORDER NOW 🍗</a>
+    </div>
+</section>
+
+<!-- BEST SELLERS -->
+
+<section class="section best-section">
+
+    <div class="section-heading">
+        <small>Customer favourites</small>
+        <h2>🔥 Best Sellers</h2>
+        <p>Discover the favourites everyone loves.</p>
+    </div>
+
+    <div class="products">
+
+        {% for product in products %}
+        <div class="card">
+
+            {% if "burger" in product.name|lower %}
+                <img src="{% static 'images/burger.jpg' %}" alt="{{ product.name }}">
+
+            {% elif "popcorn" in product.name|lower %}
+                <img src="{% static 'images/popcorn.jpg' %}" alt="{{ product.name }}">
+
+            {% elif "wings" in product.name|lower %}
+                <img src="{% static 'images/hot wings.jpg' %}" alt="{{ product.name }}">
+
+            {% elif "fried chicken" in product.name|lower %}
+                <img src="{% static 'images/fried chicken.jpg' %}" alt="{{ product.name }}">
+
+            {% elif product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+            {% else %}
+                <img src="{% static 'images/fried chicken.jpg' %}" alt="{{ product.name }}">
+            {% endif %}
+
+            <div class="card-content">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="price">₹{{ product.price }}</div>
+                <a class="btn" href="/products/">View Menu</a>
+            </div>
+
+        </div>
+        {% empty %}
+            <p>No products available yet.</p>
+        {% endfor %}
+
+    </div>
+
+    <div class="menu-more">
+        <a class="btn" href="/products/">EXPLORE FULL MENU →</a>
+    </div>
+
+</section>
+
+<!-- ABOUT US -->
+
+<section class="section about-section" id="about">
+
+    <div class="about-content">
+
+        <div class="about-image">
+            <img src="{% static 'images/fried chicken.jpg' %}"
+                 alt="Crispy Bite fried chicken">
+        </div>
+
+        <div class="about-text">
+
+            <small>OUR STORY</small>
+
+            <h2>More Than Just Fried Chicken.</h2>
+
+            <p>
+                Welcome to CRISPY BITE, where great food meets
+                unforgettable flavour.
+            </p>
+
+            <p>
+                We bring together crispy chicken, juicy burgers
+                and delicious sides to make every meal special.
+                Our goal is simple: serve food that makes you
+                excited for the next bite.
+            </p>
+
+            <div class="about-points">
+                <div class="about-point">🍗 Delicious Flavours</div>
+                <div class="about-point">✨ Quality Focused</div>
+                <div class="about-point">❤️ Made with Care</div>
+                <div class="about-point">😋 Every Bite Matters</div>
+            </div>
+
+            <a href="/products/" class="btn">DISCOVER OUR MENU</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT US -->
+
+<section class="section contact-section" id="contact">
+
+    <div class="section-heading">
+        <small>GET IN TOUCH</small>
+        <h2>Visit Us & Say Hello!</h2>
+        <p>We're always happy to hear from you.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <!-- EMAIL -->
+
+        <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>Email Us</h3>
+            <p>crispybites@gmail.com</p>
+
+            <a href="mailto:crispybites@gmail.com">
+                Send an Email →
+            </a>
+        </div>
+
+        <!-- PHONE -->
+
+        <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>Call Us</h3>
+            <p>+91 85472 86971</p>
+
+            <a href="tel:+918547286971">
+                Call Now →
+            </a>
+        </div>
+
+        <!-- LOCATION -->
+
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>Our Location</h3>
+            <p>Find CRISPY BITE on Google Maps.</p>
+
+            <a class="btn"
+               href="https://maps.app.goo.gl/bMcT8V9eB1QnNi3BA"
+               target="_blank"
+               rel="noopener noreferrer">
+                VIEW GOOGLE MAPS →
+            </a>
+        </div>
+
+    </div>
+
+    <!-- EMBEDDED MAP -->
+
+    <div class="map-container">
+        <iframe
+            src="https://www.google.com/maps?q=CRISPY%20BITE&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">🍗 CRISPY BITE</div>
+
+    <p>Fresh flavours. Crispy moments. Happy meals.</p>
+
+    <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/products/">Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+        <a href="https://wa.me/918547286971"
+           target="_blank"
+           rel="noopener noreferrer">WhatsApp</a>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CRISPY BITE. All Rights Reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>
