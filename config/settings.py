@@ -6,7 +6,14 @@ SECRET_KEY = "crispy-bite-secret-key-change-this"
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'crispy-bite-1.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
+CSRF_TRUSTED_ORIGINS = [
+    'https://crispy-bite-1.onrender.com',
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
